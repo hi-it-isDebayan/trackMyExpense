@@ -46,6 +46,10 @@
         renderMonthlyTable(monthly);
         renderBreakdown(categories);
         renderCharts(monthly, categories);
+
+        if (summary.totalTransactions === 0) {
+            document.getElementById("analyticsEmpty").classList.remove("hidden");
+        }
     }
 
     function categoryColor(category, index) {

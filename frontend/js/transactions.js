@@ -144,9 +144,21 @@
         netEl.style.color = net >= 0 ? "var(--income)" : "var(--expense)";
     }
 
+    function hasActiveFilters() {
+        return Boolean(els.search.value.trim() || els.type.value || els.category.value ||
+            els.from.value || els.to.value);
+    }
+
     function renderTable(transactions) {
         if (transactions.length === 0) {
             els.body.innerHTML = "";
+            var filtered = hasActiveFilters();
+            document.getElementById("emptyTitle").textContent = filtered
+                ? "No transactions match your filters"
+                : "No transactions yet";
+            document.getElementById("emptyText").textContent = filtered
+                ? "Try clearing the filters, or add a new transaction to get started."
+                : "Add your first income or expense — it will appear here instantly.";
             els.empty.classList.remove("hidden");
             return;
         }

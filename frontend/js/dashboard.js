@@ -37,6 +37,10 @@
         renderSnapshot(summary);
         renderRecent(summary.recentTransactions);
         renderCharts(summary);
+
+        if (summary.transactionCount === 0) {
+            document.getElementById("getStarted").classList.remove("hidden");
+        }
     }
 
     function renderKpis(summary) {
@@ -44,6 +48,18 @@
         document.getElementById("kpiIncome").textContent = App.formatMoney(summary.totalIncome);
         document.getElementById("kpiExpense").textContent = App.formatMoney(summary.totalExpense);
         document.getElementById("kpiSavings").textContent = App.formatMoney(summary.monthlySavings);
+
+        if (summary.transactionCount === 0) {
+            document.getElementById("kpiBalanceFoot").innerHTML =
+                '<span class="delta">Empty ledger</span><span>Add a transaction to begin</span>';
+            document.getElementById("kpiIncomeFoot").innerHTML =
+                '<span class="delta">No income yet</span><span>This month</span>';
+            document.getElementById("kpiExpenseFoot").innerHTML =
+                '<span class="delta">No expenses yet</span><span>This month</span>';
+            document.getElementById("kpiSavingsFoot").innerHTML =
+                '<span class="delta">Nothing recorded</span><span>This month</span>';
+            return;
+        }
 
         var savingsPositive = Number(summary.monthlySavings) >= 0;
         document.getElementById("kpiBalanceFoot").innerHTML =
@@ -79,10 +95,11 @@
         document.getElementById("snapshotSub").textContent = summary.monthLabel + " snapshot";
 
         var bars = document.querySelectorAll("#monthlySnapshot .breakdown-bar span");
+        var hasData = Number(summary.transactionCount) > 0;
         if (bars.length === 3) {
-            bars[0].style.width = Math.max(2, (income / scale) * 100) + "%";
-            bars[1].style.width = Math.max(2, (expense / scale) * 100) + "%";
-            bars[2].style.width = Math.max(2, (Math.abs(savings) / scale) * 100) + "%";
+            bars[0].style.width = hasData ? Math.max(2, (income / scale) * 100) + "%" : "0%";
+            bars[1].style.width = hasData ? Math.max(2, (expense / scale) * 100) + "%" : "0%";
+            bars[2].style.width = hasData ? Math.max(2, (Math.abs(savings) / scale) * 100) + "%" : "0%";
         }
     }
 
@@ -119,13 +136,26 @@
     }
 
     function renderCharts(summary) {
+        if (summary.transactionCount === 0) {
+            ["incomeExpense", "spendingTrend"].forEach(function (id) {
+                document.getElementById(id + "Chart").classList.add("hidden");
+                document.getElementById(id + "Empty").classList.remove("hidden");
+            });
+            document.getElementById("categoryChart").classList.add("hidden");
+            document.getElementById("categoryChartEmpty").classList.remove("hidden");
+            document.querySelectorAll(".chart-loading").forEach(function (element) {
+                element.classList.add("hidden");
+            });
+            return;
+        }
+
         var series = summary.monthlySeries || [];
         var labels = series.map(function (point) { return point.label; });
         var income = series.map(function (point) { return Number(point.income); });
         var expense = series.map(function (point) { return Number(point.expense); });
 
         Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-        Chart.defaults.color = "#67768d";
+        Chart.defaults.color = "#64748b";
         Chart.defaults.borderColor = "#edf1f7";
 
         var currencyTick = {

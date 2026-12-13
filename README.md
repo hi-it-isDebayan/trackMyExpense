@@ -527,6 +527,13 @@ disabled, so they never touch a real database and never depend on internet acces
 | --- | --- |
 | ![Add transaction](docs/screenshots/add-transaction.png) | ![Analytics](docs/screenshots/analytics.png) |
 
+| About |
+| --- |
+| ![About](docs/screenshots/about.png) |
+
+> The screenshots above were captured with demo data. The live database is intentionally empty, so a
+> fresh dashboard shows the onboarding card and prompts you to add the first transaction.
+
 ---
 
 ## Appendix: switching to MySQL

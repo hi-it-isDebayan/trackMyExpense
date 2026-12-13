@@ -72,6 +72,17 @@
                 <span id="analyticsErrorText">Could not load analytics.</span>
             </div>
 
+            <div class="notice hidden" id="analyticsEmpty">
+                <span class="notice-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                </span>
+                <div>
+                    <strong>Analytics will appear once you add transactions</strong>
+                    <p>The charts and insights are calculated from your ledger — there is no demo data to skew them.</p>
+                </div>
+                <a class="btn btn-primary" href="/transactions/new">Add transaction</a>
+            </div>
+
             <section class="kpi-grid" aria-label="Analytics summary">
                 <article class="card kpi" style="--kpi-color:#059669;--kpi-soft:#e8fbf2;">
                     <div class="kpi-top">

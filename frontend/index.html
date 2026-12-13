@@ -86,6 +86,48 @@
                 <span id="dashboardErrorText">Could not load the dashboard.</span>
             </div>
 
+            <section class="get-started hidden" id="getStarted">
+                <div class="get-started-copy">
+                    <span class="eyebrow">Fresh start</span>
+                    <h2>Your ledger is empty — let's add the first entry</h2>
+                    <p>
+                        Every number on this dashboard is calculated from your own transactions.
+                        Record income and expenses, and the cards, charts and analytics build
+                        themselves as you go.
+                    </p>
+                    <div class="get-started-actions">
+                        <a class="btn btn-light" href="/transactions/new">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                            Add first transaction
+                        </a>
+                        <a class="btn btn-outline-light" href="/about">How it works</a>
+                    </div>
+                </div>
+                <ol class="get-started-steps">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div>
+                            <strong>Record your income</strong>
+                            <p>Salary, freelance work, business or investments.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div>
+                            <strong>Log your expenses</strong>
+                            <p>Food, bills, transport, shopping and everything else.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div>
+                            <strong>Follow the trends</strong>
+                            <p>Watch savings, categories and monthly patterns appear.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
             <section class="kpi-grid" aria-label="Financial summary">
                 <article class="card kpi" style="--kpi-color:#4f46e5;--kpi-soft:#eef2ff;">
                     <div class="kpi-top">
@@ -145,6 +187,7 @@
                         <div class="chart-box">
                             <canvas id="incomeExpenseChart" aria-label="Bar chart comparing monthly income and expenses" role="img"></canvas>
                             <div class="chart-loading" id="incomeExpenseLoading"><span class="spinner"></span></div>
+                            <div class="chart-empty hidden" id="incomeExpenseEmpty">Add income and expenses to compare your months.</div>
                         </div>
                     </div>
                 </article>
@@ -179,6 +222,7 @@
                         <div class="chart-box">
                             <canvas id="spendingTrendChart" aria-label="Line chart of monthly spending" role="img"></canvas>
                             <div class="chart-loading" id="spendingTrendLoading"><span class="spinner"></span></div>
+                            <div class="chart-empty hidden" id="spendingTrendEmpty">Your monthly spending trend will appear here.</div>
                         </div>
                     </div>
                 </article>
