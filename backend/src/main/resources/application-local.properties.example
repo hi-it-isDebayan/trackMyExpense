@@ -1,0 +1,8 @@
+# Copy this file to application-local.properties and fill in your own database.
+# application-local.properties is gitignored, so credentials never reach GitHub.
+#
+# With Neon: create a project, open "Connect", and copy the JDBC connection string.
+# Change the prefix from postgresql:// to jdbc:postgresql:// and keep sslmode=require.
+spring.datasource.url=jdbc:postgresql://YOUR_HOST/expense_tracker?sslmode=require
+spring.datasource.username=YOUR_USER
+spring.datasource.password=YOUR_PASSWORD

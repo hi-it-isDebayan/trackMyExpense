@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About · trackMyExpense</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/">
+            <span class="brand-mark">₹</span>
+            <span class="brand-text">trackMyExpense<small>Personal finance</small></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <span class="nav-section">Overview</span>
+            <a class="nav-link" data-page="dashboard" href="/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                Dashboard
+            </a>
+            <a class="nav-link" data-page="transactions" href="/transactions">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2"/></svg>
+                Transactions
+            </a>
+            <a class="nav-link" data-page="add" href="/transactions/new">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                Add transaction
+            </a>
+            <a class="nav-link" data-page="analytics" href="/analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Analytics
+            </a>
+            <span class="nav-section" style="margin-top:14px;">Project</span>
+            <a class="nav-link" data-page="about" href="/about">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                About project
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <strong>Portfolio project</strong>
+                Built with Spring Boot, Spring Data JPA, PostgreSQL and vanilla JavaScript.
+            </div>
+            <p class="sidebar-copy">© 2026 trackMyExpense</p>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main">
+        <header class="topbar">
+            <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="page-heading">
+                <h1>About this project</h1>
+                <p>How trackMyExpense is put together</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="today" id="todayLabel"></span>
+                <a class="btn btn-primary" href="/">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+                    <span>Open dashboard</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="hero">
+                <h2>A full-stack expense tracker built the “no magic” way.</h2>
+                <p>
+                    trackMyExpense records income and expenses, then turns them into a live dashboard,
+                    a filterable transaction ledger and a twelve-month analytics view. Every number you
+                    see is calculated by the backend from database rows — nothing on the page is hardcoded.
+                    The UI is plain HTML, CSS and JavaScript, so the focus stays on the API design and the
+                    service-layer business logic.
+                </p>
+                <div class="hero-tags">
+                    <span class="hero-tag">Java 17</span>
+                    <span class="hero-tag">Spring Boot 3</span>
+                    <span class="hero-tag">Spring Data JPA</span>
+                    <span class="hero-tag">Hibernate</span>
+                    <span class="hero-tag">PostgreSQL (Neon)</span>
+                    <span class="hero-tag">Chart.js</span>
+                    <span class="hero-tag">Fetch API</span>
+                    <span class="hero-tag">Maven</span>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <div>
+                    <h2>What the app does</h2>
+                    <p>Five pages, one REST API, zero frontend frameworks.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                <article class="tech-card">
+                    <h3>Dashboard</h3>
+                    <ul>
+                        <li>Total balance, income, expenses and monthly savings</li>
+                        <li>Recent transactions table</li>
+                        <li>Income vs expense bar chart</li>
+                        <li>Category doughnut and spending trend</li>
+                    </ul>
+                </article>
+                <article class="tech-card">
+                    <h3>Transactions</h3>
+                    <ul>
+                        <li>Create, edit and delete records</li>
+                        <li>Search by title or description</li>
+                        <li>Filter by type, category and date range</li>
+                        <li>Live totals for the current result set</li>
+                    </ul>
+                </article>
+                <article class="tech-card">
+                    <h3>Analytics</h3>
+                    <ul>
+                        <li>Twelve-month income / expense / savings trend</li>
+                        <li>Category distribution with percentages</li>
+                        <li>Peak spending and best savings months</li>
+                        <li>Average monthly income and spending</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="section-head">
+                <div>
+                    <h2>Architecture</h2>
+                    <p>Classic layered Spring application — the browser talks only to the REST API.</p>
+                </div>
+            </div>
+
+            <section class="card">
+                <div class="card-body">
+                    <div class="flow">
+                        <span class="flow-step">Browser (HTML / CSS / JS)</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Fetch API</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Spring MVC Controllers</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Services</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Spring Data JPA</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">Hibernate</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-step">PostgreSQL</span>
+                    </div>
+
+                    <div class="grid grid-3" style="margin-top:20px;">
+                        <div>
+                            <div class="insight-label">Controller layer</div>
+                            <p class="insight-sub" style="margin-top:6px;">
+                                Maps HTTP verbs and query parameters to service calls, validates request
+                                bodies with Jakarta Bean Validation and returns DTOs, never entities.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="insight-label">Service layer</div>
+                            <p class="insight-sub" style="margin-top:6px;">
+                                Owns the business rules: category/type matching, positive amounts,
+                                no future dates, and every dashboard and analytics calculation.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="insight-label">Persistence layer</div>
+                            <p class="insight-sub" style="margin-top:6px;">
+                                A JPA repository with JPQL aggregate queries plus Specification-based
+                                filtering for the optional search parameters.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <div>
+                    <h2>REST API</h2>
+                    <p>All endpoints live under <strong>/api</strong> and return JSON.</p>
+                </div>
+            </div>
+
+            <section class="card">
+                <div class="card-body">
+                    <div class="api-list">
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/transactions</span>
+                            <span class="api-desc">List transactions; supports <code>q</code>, <code>type</code>, <code>category</code>, <code>from</code>, <code>to</code></span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/transactions/{id}</span>
+                            <span class="api-desc">Fetch a single transaction by id</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method post">POST</span>
+                            <span class="api-path">/api/transactions</span>
+                            <span class="api-desc">Create a transaction (201 Created)</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method put">PUT</span>
+                            <span class="api-path">/api/transactions/{id}</span>
+                            <span class="api-desc">Replace an existing transaction</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method delete">DELETE</span>
+                            <span class="api-path">/api/transactions/{id}</span>
+                            <span class="api-desc">Delete a transaction (204 No Content)</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/dashboard/summary</span>
+                            <span class="api-desc">Totals, recent transactions, monthly series and category split</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/analytics/monthly</span>
+                            <span class="api-desc">Income, expense and savings for the last 12 months</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/analytics/categories</span>
+                            <span class="api-desc">Expense totals and percentages grouped by category</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/analytics/summary</span>
+                            <span class="api-desc">Averages, peak months and the top spending category</span>
+                        </div>
+                        <div class="api-row">
+                            <span class="method">GET</span>
+                            <span class="api-path">/api/categories</span>
+                            <span class="api-desc">The fixed income and expense category lists</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-1-1" style="margin-top:18px;">
+                <section class="card">
+                    <header class="card-header">
+                        <div>
+                            <h2 class="card-title">Data model</h2>
+                            <p class="card-sub">One table, deliberately simple</p>
+                        </div>
+                    </header>
+                    <div class="card-body">
+                        <p class="insight-sub" style="font-size:13px;line-height:1.75;">
+                            The <strong>transactions</strong> table stores an id, title, amount
+                            (<code>NUMERIC(14,2)</code> mapped to <code>BigDecimal</code>), a type
+                            (<code>INCOME</code> or <code>EXPENSE</code>), a category enum, a date
+                            (<code>LocalDate</code>), an optional description and an audit timestamp.
+                            Money never passes through <code>double</code>, so totals stay exact.
+                        </p>
+                        <div class="flow" style="margin-top:16px;">
+                            <span class="flow-step">id</span>
+                            <span class="flow-step">title</span>
+                            <span class="flow-step">amount</span>
+                            <span class="flow-step">type</span>
+                            <span class="flow-step">category</span>
+                            <span class="flow-step">date</span>
+                            <span class="flow-step">description</span>
+                            <span class="flow-step">created_at</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <header class="card-header">
+                        <div>
+                            <h2 class="card-title">Engineering notes</h2>
+                            <p class="card-sub">Choices worth talking about in an interview</p>
+                        </div>
+                    </header>
+                    <div class="card-body">
+                        <ul class="insight-sub" style="margin:0;padding-left:18px;font-size:13px;line-height:1.9;">
+                            <li>Validation lives in the service layer <em>and</em> on the request DTO, so the API is safe regardless of caller.</li>
+                            <li>Aggregates are computed in SQL with JPQL constructor expressions instead of loading every row into memory.</li>
+                            <li>The twelve-month series always contains twelve points, including months with no activity, so charts never shift.</li>
+                            <li>Errors use one consistent JSON shape: <code>timestamp</code>, <code>status</code>, <code>message</code>, <code>path</code> and optional <code>fieldErrors</code>.</li>
+                            <li>The UI and API are served by the same Spring Boot app, so there is no CORS configuration and no build step for the frontend.</li>
+                            <li>Tests run against in-memory H2 in PostgreSQL mode, keeping the suite fast and independent of a live database.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/api.js"></script>
+</body>
+</html>

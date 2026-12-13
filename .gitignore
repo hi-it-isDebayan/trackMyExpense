@@ -1,0 +1,21 @@
+# Build output
+backend/target/
+*.class
+
+# Secrets - never commit these
+backend/src/main/resources/application-local.properties
+.env
+.env.*
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
